@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nairi Arku</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Encabezado -->
+  <header>
+    <img src="https://via.placeholder.com/60" alt="Logo" class="logo">
+    <h1>Nairi Arku</h1>
+  </header>
+
+  <!-- Sección de bienvenida -->
+  <section class="bienvenida">
+    <p>🐾 Una herramienta para identificar y proteger a tus seres queridos: mascotas o personas con discapacidad, usando plantillas digitales conectadas a un código QR único.</p>
+    <button id="btnRegistro">Registrarse</button>
+  </section>
+
+  <!-- Modal de Registro -->
+  <section id="registroModal" class="modal oculto">
+    <div class="modal-contenido">
+      <h2>Registro con Google</h2>
+      <button onclick="registrarUsuario()">Continuar con Google</button>
+      <button onclick="cerrarModal()" class="cerrar">Cerrar</button>
+    </div>
+  </section>
+
+  <!-- Plantillas -->
+  <section id="plantillas" class="oculto">
+    <h2>Selecciona una plantilla</h2>
+    <div class="cards">
+      <div class="card" onclick="seleccionar('Mascota')">🐶 Mascota</div>
+      <div class="card" onclick="seleccionar('Persona con discapacidad')">👤 Persona con discapacidad</div>
+      <div class="card" onclick="seleccionar('Extra')">✨ Plantilla extra</div>
+    </div>
+  </section>
+
+  <!-- Formulario -->
+  <section id="formulario" class="oculto">
+    <h2 id="tituloForm">Formulario</h2>
+    <form id="datosForm">
+      <label>Nombre: <input type="text" required></label><br>
+      <label>Edad: <input type="number" required></label><br>
+      <label>Teléfono: <input type="tel" required></label><br>
+      <label>Foto: <input type="file" accept="image/*" required></label><br>
+      <button type="submit">Generar QR</button>
+    </form>
+  </section>
+
+  <!-- Resultado QR -->
+  <section id="resultado" class="oculto">
+    <h2>✅ Registro completado</h2>
+    <p>Este es tu código QR único:</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Nairi-Arku" alt="QR">
+    <p>📢 Primeros 6 meses gratis. Luego se cobrará una mensualidad para mantener el servicio.</p>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
